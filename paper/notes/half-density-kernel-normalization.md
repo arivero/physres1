@@ -193,3 +193,87 @@ The upper estimate has the same power. With $U_h$ the free unitary and $S=\opera
 3. **Midpoint phase.** In units $\sigma=\gamma=a=1$ take $b=1/2$, $L=4/h$. The incoming chirp can be chosen with $H_h(u)=(-Lu+u^2)/h$. Expanding the polynomial above leaves $F_h(s)=(L^2/2+Ls+s^2)/h$ and $C=(s-u)(s+u)^2/8$. The lower bound at $h=10^{-3}$ exceeds $6.30$ for a unit input. With the chord prescription the norm equals one for the same potential.
 
 **Sources and scope.** The input is the supplied *Per-Slice Center-of-Mass Separation, Jump Bounds, Boost–Translation Phase Forcing, and Magnetic Ordering*, Theorems 2.1 and 3.1, Proposition 7.3 and §7.4 (PDF SHA-256 `c7a535e3d135bd1d26798d26122f6925e3118b9cbc4ce0186078cd922e57b211`). Those results supply the exact two-frequency residuals and the midpoint kernel tested above. The interval estimates and long-chord calculation are derived here. The repository's [normalization paper](../../docs/path-integral-normalization/main.md) §2 computes Gaussian composition, the [composition note](composition-forcing-vs-compatibility.md) §8 distinguishes action-scale existence from mass matching, and the [ordering notebook](../../notebooks/ordering-unitarity-dilation-generator.md) separates formal symmetry from evolution on the Hilbert space.
+
+## Stable real-time evolution in a nonzero magnetic field
+
+The long-chord counterexample raises a concrete question. Can a slice retain exact gauge covariance, have norm one even on arbitrarily high input momenta, and recover the magnetic Schrödinger evolution when the field has nonzero curl? The following construction gives all three. Two neighboring rectangular magnetic-flux measurements also control its time-splitting error at fixed spatial resolution.
+
+### The unitary slice and continuum limit
+
+Let $A\in C_b^\infty(\mathbb R^D;\mathbb R^D)$ be static, $D\ge2$, and put $\Pi_j=-i\partial_j-\gamma A_j$, $H=(\sigma/2)\sum_j\Pi_j^2$, $\sigma=\hbar/m>0$. Thus $H$ is a frequency generator. For a signed coordinate displacement $v$, define
+$$
+ (T_v u)(x)=\exp\left(-i\gamma\int_0^1 A(x+sv)\cdot v\,ds\right)u(x+v).
+$$
+These are unitary translations with parallel transport. Along each axis $T_{s e_j}=e^{is\Pi_j}$, as differentiation at $s=0$ gives the generator and collinear integrals add. For spacing $\ell>0$ define
+$$
+ X_j=\frac{\sigma}{2\ell^2}(2I-T_{\ell e_j}-T_{-\ell e_j}),\qquad H_\ell=\sum_j X_j .
+$$
+Each $X_j$ is bounded, self-adjoint and nonnegative. It acts directly on $L^2(\mathbb R^D)$, or on any invariant translated grid as a difference operator. Form $S_{h,\ell}$ by composing $e^{-ih X_1/2},\ldots,e^{-ih X_{D-1}/2},e^{-ihX_D},e^{-ihX_{D-1}/2},\ldots,e^{-ihX_1/2}$ in that order. Every slice and every power is unitary. If $A$ changes by $\nabla\Lambda$, each link and the complete evolution are conjugated by multiplication by $e^{i\gamma\Lambda}$. This follows from the endpoint difference of $\Lambda$ and is exact before either limit. The construction uses only line integrals and one-dimensional evolution. In particular,
+$$
+ e^{-isX_j}= e^{-iz}\sum_{p\in\mathbb Z}i^p J_p(z)T_{p\ell e_j},\qquad z=\sigma s/\ell^2,
+$$
+by the Fourier series of $e^{iz\cos\theta}$. Normalization at $A=0$, $k=0$ is one.
+
+**Convergence theorem.** Fix $t>0$, $h=t/n$, and any $\ell_n\downarrow0$. Then $S_{h,\ell_n}^{\,n}u\to e^{-itH}u$ in $L^2$ for every $u\in L^2$. For $u\in H^6(\mathbb R^D)$, $0<\ell\le\ell_0$ with $\ell_0$ fixed, set $u_s=e^{-isH}u$ and
+$$
+ M_4=\sup_{0\le s\le t}\sum_j\|\Pi_j^4u_s\|_2,\qquad
+ M_3^{\rm prod}=\sup_{\substack{0\le s\le t,\ 0<\ell'\le\ell_0\\i,j,k\in\{1,\ldots,D\}}}
+ \|X_i(\ell')X_j(\ell')X_k(\ell')u_s\|_2 .
+$$
+The following estimates hold without coupling $h$ to $\ell$:
+$$
+ \|S_{h,\ell}^{\,n}u-e^{-itH}u\|_2\le
+ \frac{\sigma t\ell^2}{24}M_4+\frac{D^3t h^2}{3}M_3^{\rm prod}.
+$$
+
+*Proof.* The scalar bound $|2(1-\cos a)-a^2|\le a^4/12$ and the spectral calculus give $\|(H_\ell-H)u_s\|\le\sigma\ell^2 M_4/24$. Duhamel with $e^{-i\tau H_\ell}$ unitary therefore bounds the spatial error over each duration $h$ by $h\sigma\ell^2 M_4/24$ along the continuum trajectory.
+
+For the time error, the product and $e^{-ihH_\ell}$ have the same polynomial through degree two. Indeed the product's first derivative is $-iH_\ell$ and its reversal gives $S(-h)=S(h)^{-1}$, fixing its second derivative as $-H_\ell^2$. Expand its factors on $u_s$ from right to left, using the remaining degree allowance at each factor. An integral Taylor remainder of order $r$ for a unitary factor of duration $a h$ has norm at most $(ah)^r\|X_j^r w\|/r!$ on input $w$. The still-unexpanded factors on its left are unitary. Each omitted term is bounded by an ordered product of three $X_j$ on $u_s$; the total weight is $(\sum a)^3/6=D^3/6$. The exact exponential contributes another $D^3/6$ by expanding $H_\ell^3$ into ordered triples. Applying these one-step estimates to $u_{jh}$ and telescoping gives the stated result.
+
+Both constants are finite. The principal part of $H^3$ is $(\sigma/2)^3(-\Delta)^3$; its remaining terms have order at most five and bounded coefficients. Elliptic regularity gives $D(H^3)=H^6$ with equivalent graph norm (on smooth functions absorb the order-five terms by Fourier interpolation, then close; the same estimate iterated for $H$ gives domain regularity). The evolution preserves this graph norm. For $r=0,2,4$, the identity
+$$
+ X_j w=\frac{\sigma}{2}\int_{-1}^{1}(1-|a|) T_{a\ell e_j}\Pi_j^2 w\,da
+$$
+bounds $X_j:H^{r+2}\to H^r$ uniformly for $\ell\le\ell_0$: differentiation of the link phase up to order $r$ involves bounded derivatives of $A$ integrated over a segment of length at most $\ell_0$. Iteration controls $M_3^{\rm prod}$. Unitary stability and density of $H^6$ give the strong limit. The theorem concerns a replacement slice; convergence of the unmodified midpoint powers remains a separate question.
+
+### A second error bound from adjacent fluxes
+
+Take $D=2$ and let $v,w,z$ range over the four signed coordinate steps of length $\ell$. For $v\perp w$, write $W_{vw}(x)=\exp[-i\gamma\int_{\square(x;v,w)} B\,dS]$, where the square is oriented first along $v$, then $w$, and $B=\partial_1 A_2-\partial_2A_1$. Define two dimensionless observables
+$$
+ \delta_0=\sup_{x,v\perp w}|W_{vw}(x)-1|,\qquad
+ \delta_1=\sup_{x,v\perp w,z}|W_{vw}(x+z)-W_{vw}(x)|.
+$$
+They can be bounded either from field derivatives or from rectangle phases over the domain. A finite set of readings on an unbounded continuum needs an independent uniform field or interpolation bound for these suprema. On a finite periodic grid every square can be read. If each complex phase there has error at most $e$, add $e$ and $2e$ respectively to the measured maxima.
+
+At fixed $\ell$, for **every** $L^2$ input, the temporal discretization satisfies
+$$
+ \boxed{\quad\|S_{t/n,\ell}^{\,n}-e^{-itH_\ell}\|\le
+ \frac{t h^2\sigma^3}{8\ell^6}(\delta_1+\delta_0^2).\quad}
+$$
+This estimate isolates splitting error; the spatial term in the continuum theorem must be added to compare with the continuum evolution on a regular input. Its field-only version uses $\delta_0\le |\gamma|\ell^2\|B\|_\infty$ and $\delta_1\le |\gamma|\ell^3\max_j\|\partial_j B\|_\infty$. A spatially constant field makes $\delta_1=0$. A pure gauge makes both observables zero, and the directional generators then commute exactly.
+
+*Proof.* Stokes' theorem gives $T_vT_w=M_{W_{vw}}T_wT_v$, where $M$ denotes multiplication. Thus $\|[T_v,T_w]\|\le\delta_0$. Using $T_z M_f=M_{f(\cdot+z)}T_z$ in the second commutator yields
+$$
+ \|[T_z,[T_v,T_w]]\|\le\delta_1+\delta_0\|[T_z,T_wT_v]\|
+ \le\delta_1+\delta_0^2 .
+$$
+In two dimensions $z$ is parallel to one of $v,w$, and collinear translations commute. Expanding either $[X_1,[X_1,X_2]]$ or $[X_2,[X_2,X_1]]$ leaves eight signed-shift terms with coefficient magnitude $(\sigma/(2\ell^2))^3$. For $e^{-ih X_1/2}e^{-ih X_2}e^{-ih X_1/2}$ the bounded-operator symmetric product estimate gives the two nested-commutator norms with respective coefficients $h^3/24$ and $h^3/12$. The coefficients sum to $h^3/8$; telescoping $n$ unitary steps proves the box. This estimate uses the integral product remainder and holds for every $h$, independent of the convergence of a formal logarithmic expansion. [Childs et al., Proposition 16 and equation (152)](https://arxiv.org/pdf/1912.08854).
+
+### Nonconstant field and reproducible calculation
+
+For a smooth nonzero field choose $A(x,y)=(0,B_0 L\sin(x/L))$, $L>0$, $B_0\ne0$. Then $B=B_0\cos(x/L)$ and the positively oriented rectangle flux is
+$$
+ \Phi(x)= B_0 L\ell[\sin((x+\ell)/L)-\sin(x/L)].
+$$
+This gives both observables from a single spatial profile. In particular, with $\sigma=\gamma=B_0=L=1$, use a periodic $8\times8$ grid of side $2\pi$, $\ell=\pi/4$, $t=0.4$. The full-grid values are $\delta_0=0.548251$, $\delta_1=0.456029$. For a direct reproduction Fourier transform in $y$: in each mode $q=0,\ldots,7$, $X_1=(2I-V-V^*)/(2\ell^2)$ with $V$ the cyclic $x$ shift, and $X_2$ is diagonal with entries $[1-\cos(\ell(q-\sin(j\ell)))]/\ell^2$. Use ordinary $8\times8$ matrix exponentials, subtract the exact grid propagator $e^{-it(X_1+X_2)}$ from the $n$-step product, and take the largest singular value over the eight modes.
+
+| Steps $n$ | Measured operator error | Upper bound from the rectangles |
+|---:|---:|---:|
+| 1 | 0.00534322 | 0.0257882 |
+| 2 | 0.00133014 | 0.00644706 |
+| 4 | 0.000332180 | 0.00161176 |
+| 8 | 0.0000830228 | 0.000402941 |
+
+The grid calculation tests the flux certificate at fixed spatial spacing. The continuum estimate and unitarity supply the refinement proof for this same smooth potential on $\mathbb R^2$.
+
+**Relation to existing constructions.** Wilson link discretization for a magnetic Schrödinger Hamiltonian and symmetric product formulas are established methods. The calculations here convert their nested-commutator error into two gauge-invariant rectangle observables and prove a joint continuum and time limit for the unitary replacement. Fujiwara and Tsuchida construct electromagnetic time slices from the action of piecewise classical trajectories under field hypotheses. Their phase construction and estimates concern a different kernel from the midpoint sample in the counterexample. [Governale and Ungarelli, gauge-invariant grid Hamiltonian](https://arxiv.org/abs/cond-mat/9803218) · [Childs et al., product-formula error](https://doi.org/10.1103/PhysRevX.11.011020) · [Fujiwara and Tsuchida, electromagnetic time slicing](https://doi.org/10.2969/jmsj/04920299).
