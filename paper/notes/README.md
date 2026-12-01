@@ -45,7 +45,7 @@ Cap: **10 files** per notes directory (excluding README/.keep).
 | `rivero-ode-0302285-simple.md` | Sections 3, 7, 8 (preprint bridge) | Active |
 | `van-vleck-schur-complement.md` | Section 6, 10 (semiclassical kernels) | Active |
 | `weak-euler-lagrange-jump-conditions.md` | Section 5 (distributional EOM) | Active |
-| `half-density-kernel-normalization.md` | Section 6 (kernel composition) | Active |
+| [Half-density kernel normalization](half-density-kernel-normalization.md) · [PDF](../half-density-kernel-normalization.pdf) | Section 6, Gaussian composition, finite-resolution jump tests and real-time midpoint stability | Active |
 | `control-map-tau-step-halving.md` | Section 8 (RG witnesses) | Active |
 | `compare-at-fixed-ruler-control-map-tau.md` | Section 8 (D6.0 restatement) | Active |
 

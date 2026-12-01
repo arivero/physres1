@@ -1,6 +1,6 @@
 # Half-Density Kernels: Composition Fixes the \(t^{-d/2}\) Normalization
 
-Status: internal note (non-citable). Goal: isolate a self-contained computation showing that half-density compatibility plus semigroup composition fixes the familiar short-time normalization exponent \(d/2\).
+Internal supporting note. The Gaussian calculation determines the short-time normalization after the zero Fourier mode is fixed. The one-dimensional estimates below quantify how accurately free-slice separation or a cubic gauge scan tests a Gaussian limit. A compact magnetic potential tests the real-time midpoint stability claim.
 
 ## Setup (Flat space, translation invariance)
 Let \(M=\mathbb R^d\). Write the propagator kernel as a **bi-half-density**
@@ -40,7 +40,7 @@ Expand the quadratic form:
 \[
 B(t)\|u-v\|^2+B(s)\|v\|^2
 =\left(B(t)+B(s)\right)\left\|v-\frac{B(t)}{B(t)+B(s)}u\right\|^2
-\; \frac{B(t)B(s)}{B(t)+B(s)}\|u\|^2.
++ \frac{B(t)B(s)}{B(t)+B(s)}\|u\|^2.
 \]
 Thus the convolution is again Gaussian:
 \[
@@ -59,7 +59,7 @@ B(t+s)=\frac{B(t)B(s)}{B(t)+B(s)}
 \quad\Longleftrightarrow\quad
 \frac{1}{B(t+s)}=\frac{1}{B(t)}+\frac{1}{B(s)}.
 \]
-So \(1/B(t)\) is additive: \(1/B(t)=c\,t\). Writing \(c=m/2\) yields the familiar
+For a continuous nondegenerate family, additivity gives \(1/B(t)=c\,t\). Writing \(c=2/m\) yields
 \[
 B(t)=\frac{m}{2t}.
 \]
@@ -73,16 +73,123 @@ Using \(B(t)=m/(2t)\) gives \(B(t)+B(s)=\frac{m}{2}\frac{t+s}{ts}\), hence
 \big(B(t)+B(s)\big)^{-d/2}
 \propto (t+s)^{-d/2}\,t^{d/2}\,s^{d/2}.
 \]
-The unique (up to a constant phase) solution is therefore
+With the normalized Fresnel branch, the continuous nonzero solutions are
 \[
-A(t)\propto t^{-d/2}.
+ A(t)=e^{bt}\left(\frac{m}{2\pi i\hbar t}\right)^{d/2}.
 \]
+The multiplier condition \(f_t(0)=1\) fixes \(b=0\). Composition gives the multiplicative time character before this zero-mode calibration. The exponent \(d/2\) here uses the assumed Gaussian spatial dependence.
 
-## Takeaway for the half-density theme
-The exponent \(d/2\) in the short-time normalization is not arbitrary: it is the one forced by:
-1. treating kernels as half-densities so composition is coordinate-free, and
-2. requiring exact semigroup composition (refinement compatibility) for the local Gaussian form.
+## Quantitative free-slice separation and magnetic stability
 
-This provides a concrete witness for the slogan:
-**“half-density scaling \(= d/2\) is the square-root of the density Jacobian, and it is what makes composition stable under refinement.”**
+### What is measured
 
+In one dimension use the Fourier convention $f(k)=\int e^{-ikx}\,\mu(dx)$ for a normalized symmetric probability step. In a symmetric Lévy semigroup of duration $h$, $f_h=e^{-h\psi}$ with
+$$
+ \psi(k)=d k^2/2+\int(1-\cos kx)\,\nu(dx),\qquad d\ge0,\quad
+ \int(1\wedge x^2)\,\nu(dx)<\infty.
+$$
+Here $\nu$ is the intensity **per unit time**, and $d$ is the Gaussian variance per unit time. For two independent equal-mass steps the diagonal separation measurement is $D_h(k)=f_h(2k)-f_h(k)^4$. Its generator residual is
+$$
+ R(k)=4\psi(k)-\psi(2k)=2\int(1-\cos kx)^2\,\nu(dx).
+$$
+For an exact semigroup there is also a finite-duration formula
+$hR(k)=\log f_h(2k)-4\log f_h(k)$, with both readings taken at the same $h$. If measured and true readings at both frequencies are at least $b>0$, and each absolute error is at most $e$, the inferred residual error is at most $5e/(hb)$. This conditioning matters at short durations and when attenuation is strong.
+
+The Gemini source proves that exact zeros at two incommensurate wavenumbers kill all jumps and bounds the rate on a **compact** jump band from noisy residuals. Every fixed finite list admits arbitrarily large displacements with all phases arbitrarily close to zero modulo $2\pi$. To see this, fix a length unit $x_0$, take the points $(j k_i x_0/(2\pi)\bmod 1)_i$ for integer $j$, and subtract two far-apart terms of a converging subsequence on the finite torus. Symmetric atoms of any prescribed total rate at the resulting $\pm x$ have arbitrarily small residuals at every listed frequency. The same argument for a finite list of cubic gauge strengths uses $|x|^3=j x_0^3$. Thus a deterministic finite list with positive error bars lacks a universal tail-rate bound.
+
+### Interval estimates for tails and generators
+
+Set the scanned bandwidth $K>0$, the displacement resolution $r=K^{-1}$ and $E=K^{-1}\int_0^K R(k)\,dk$. An upper confidence limit or deterministic upper error bar on $E$ can be used in every bound below. Write $\operatorname{sinc}y=\sin y/y$ with value one at zero. Tonelli and the double-angle identity give
+$$
+ E=\int W(K|x|)\,\nu(dx),\qquad
+ W(y)=2\int_0^1(1-\cos uy)^2du=3-4\operatorname{sinc}y+\operatorname{sinc}(2y).
+$$
+With $c_F=121/1440$ one has $W(y)\ge c_F\min(y^4,1)$. For $0\le y\le1$ use $1-\cos v\ge11v^2/24$ and integrate $u^4$. On $[1,\pi]$ each integrand increases. For $y\ge\pi$ the explicit formula gives $W(y)\ge 3-9/(2\pi)>c_F$. In particular,
+$$
+ K^4\int_{0<|x|\le r} x^4\,\nu(dx)+\nu(|x|>r)\le E/c_F,
+ \qquad \nu(|x|\ge s)\le \frac{E}{c_F\min((Ks)^4,1)}\quad(s>0).
+$$
+This bound includes arbitrarily distant jumps and permits infinite activity at the origin.
+
+Define $v_r=d+\int_{0<|x|\le r}x^2\nu(dx)$ and $q_r(k)=v_r k^2/2$. Taylor's inequality $|1-\cos v-v^2/2|\le v^4/24$ and $0\le1-\cos v\le2$ give, for every $P>0$,
+$$
+ \sup_{|k|\le P}|\psi(k)-q_r(k)|
+ \le B(P):=\frac{E}{c_F}\max\left(2,\frac{(P/K)^4}{24}\right).
+$$
+Indeed, the two errors are bounded by $P^4 M_4/24$ and $2\nu(|x|>r)$, where $M_j=\int_{0<|x|\le r}|x|^j\nu(dx)$. The preceding *joint* moment and tail estimate gives the maximum of the two weights. The exact semigroup on this band therefore differs from $e^{-t q_r}$ in multiplier norm by at most $t B(P)$. If $v_r$ is unknown, calibrate at a fixed $0<k_*\le P$ using $v_*=2\psi(k_*)/k_*^2$. The band error against $v_* k^2/2$ is at most $[1+(P/k_*)^2]B(P)$, plus $(P/k_*)^2$ times the absolute error in $\psi(k_*)$.
+
+Arbitrarily many very small jumps can supply the entire fitted variance. Total rate $a^{-2}$ at $\pm a$ gives $v_r=1$ for $0<a<r$ with $d=0$, while $E\sim K^4 a^2/10$. The data control the error of the *effective quadratic*, leaving its microscopic Brownian fraction undetermined. A tiny rate at a very distant jump also allows an arbitrarily large full second moment.
+
+### Midpoint gauge scans and what their noise controls
+
+For the cubic pure gauge $\Lambda_c(x)=c x^3/6$, $A=\Lambda_c'$, write $a=\gamma c/24$. A chord of signed length $x$ acquires the excess midpoint phase $-a x^3$ after endpoint gauge factors cancel. Its zero-frequency generator reading is $G(a)=\int(1-\cos(a x^3))\nu(dx)$. This reading uses the midpoint prescription. Using the full line integral of $A$ would give zero identically for every pure gauge. For $H>0$ write $J=H^{-1}\int_0^H G(a)\,da$ and now set $r=H^{-1/3}$. Thus $H$ refers to the physical phase coefficient, including $\gamma/24$. Then
+$$
+ J=\int(1-\operatorname{sinc}(H |x|^3))\nu(dx),\qquad
+ H^2 M_6+\nu(|x|>r)\le J/c_G,\qquad c_G=11/72 .
+$$
+For $y\le1$, integrate $1-\cos(uy)\ge11u^2y^2/24$. Monotonicity up to $\pi$ and $1-\operatorname{sinc}y\ge1-1/\pi$ beyond it complete the bound. At arbitrary $s>0$ this gives $\nu(|x|\ge s)\le J/[c_G\min(H^2s^6,1)]$.
+
+The small-jump weight here is sixth order. For $0<k_*\le r^{-1}$ a calibrated reading gives $M_2\le24\psi(k_*)/(11 k_*^2)$ by positivity of all contributions. Cauchy–Schwarz gives $M_4\le(M_2 M_6)^{1/2}$, so that
+$$
+ \sup_{|k|\le P}|\psi(k)-q_r(k)|\le
+ \frac{P^4}{24H}\sqrt{\frac{24\psi(k_*)J}{11 k_*^2 c_G}}+\frac{2J}{c_G}.
+$$
+The calibration has content. With total rate $a^{-4}$ at $\pm a$ and $a\downarrow0$, $J=O(a^2)$ but $M_4=1$. At fixed $k>0$, $4\psi(k)-\psi(2k)\to k^4/2$; hence every quadratic fit on $[0,2k]$ has uniform error at least $k^4/10+o(1)$. A gauge interval alone does not give a vanishing absolute generator error for this family.
+
+### Finite-duration probability steps and refinement
+
+A general translation-invariant symmetric probability slice $\mu_h$ need not be infinitely divisible. There is a direct finite-duration version of both scans. Replace $\nu$ throughout the integral estimates by $\mu_h/h$ off zero, set $d=0$, and replace $\psi$ by $\psi_h=(1-f_h)/h$. This replacement gives exact integral identities. In particular the positive Fourier residual for a general step is
+$$
+ R_h(k)=\frac{3-4f_h(k)+f_h(2k)}{h}
+ =\frac{D_h(k)+(1-f_h(k))^2(f_h(k)^2+2f_h(k)+3)}{h}.
+$$
+The second term measures the finite-duration correction to the raw two-body defect. An absolute multiplier reading error $e$ contributes at most $5e/h$ to $R_h$ using its linear formula and known unit normalization. Likewise $G_h(a)=h^{-1}\int(1-\cos(a x^3))\mu_h(dx)$ is the measured zero-mode gauge loss per time. Its averaged kernel contains the small finite-step Gaussian contribution as well as jump contributions.
+
+A continuum average can be estimated with genuinely finite data. For a fixed slice choose $N$ independent uniform random frequencies on $[0,K]$, independently of the slice law. Each true $R_h$ lies in $[0,8/h]$. At confidence $1-\eta$, Hoeffding's one-sided bound places the true interval mean below the sample mean of the measured residuals plus
+$$
+ \frac{5e}{h}+\frac{8}{h}\sqrt{\frac{\log(1/\eta)}{2N}} .
+$$
+For independent uniform strengths on $[0,H]$ use $2/h$ in place of $8/h$ and the supplied absolute error bound on each $G_h$ reading in place of $5e/h$. The confidence statement is for a process fixed independently of the sample locations; an adversary choosing jumps after seeing a finite list still has the recurrence construction above.
+
+With $q_h(k)=v_{h,r} k^2/2$, $v_{h,r}=h^{-1}\int_{|x|\le r}x^2\mu_h(dx)$, let $B_h(P)$ be either band estimate just proved and $Q_h=v_{h,r}P^2/2$. For $h=t/n$ a product of $n$ copies of the *same* slice satisfies
+$$
+ \sup_{|k|\le P}|f_h(k)^n-e^{-tq_h(k)}|
+ \le t B_h(P)+\tfrac12 t h Q_h^2 .
+$$
+Indeed, a telescoping product of contractions bounds the error by $n|f_h-e^{-hq_h}|$, and $|1-hq_h-e^{-hq_h}|\le h^2 Q_h^2/2$. If the scan errors give $B_h(P)\to0$ for every fixed $P$ and $v_{h,r}\to v<\infty$ at fixed $r$, Plancherel and Fourier truncation give strong $L^2$ convergence to the Gaussian with multiplier $e^{-t v k^2/2}$. The same conclusion holds when a fixed nonzero reading of $\psi_h$ converges and $B_h(P)\to0$: it calibrates $v_{h,r}$ by the preceding estimate. No rate follows solely from a pointwise $o(h)$ separation hypothesis.
+
+### Complex free amplitudes
+
+For normalized even scalar contractions with a continuous first-order generator, exact equal-mass separation for all $(p,q)$ gives the parallelogram identity. Its continuous solutions are $\psi_m(k)=d_m k^2/2$ with $\operatorname{Re}d_m\ge0$, by integer induction, rational scaling and continuity. For unequal masses the remaining coefficient in the first-order defect is $-PQ(m_1d_1-m_2d_2)/(m_1+m_2)$. The phrase “some nonzero pair” in Gemini Theorem 2.1 requires **$PQ\ne0$** on each tested mass pair. Every point on either axis gives zero defect for all choices of $d_i$. A connected graph of valid pair tests suffices. Writing $z=m d_m$, the entire right half-plane is allowed, including $\operatorname{Re}z>0$ with $\operatorname{Im}z\ne0$. At positive real part the normalized free kernel in one dimension is $(m/(2\pi zt))^{1/2}\exp[-mx^2/(2zt)]$, with the branch obtained from $z>0$. At purely imaginary $z\ne0$ use the Fresnel boundary value. The $z=0$ kernel is a delta. These formulas identify the limiting free propagator. Individual approximate slices can have a different law, as the symmetric two-point step $\pm\sqrt{v h}$ shows. Its multiplier $\cos(k\sqrt{vh})$ has the required first-order expansion and its matched products converge to $e^{-t v k^2/2}$. The vertex integration by parts in Gemini Corollary 2.2 uses adjacent Gaussian kernels. Neither separation nor normalization fixes the value of $z$.
+
+For complex amplitudes even a continuum of **diagonal** frequencies can miss a nonquadratic exponent. For $k\ne0$ set $\psi(k)=ik^2[1+\tfrac12\cos(2\pi\log_2(|k|/k_0))]$ with $k_0>0$ and $\psi(0)=0$. Then $f_h=e^{-h\psi}$ is even and unitary, $\psi(2k)=4\psi(k)$, and $D_h(k)=0$ exactly. Positivity of the Lévy measure was essential to the diagonal inference above.
+
+A uniform **off-diagonal** hypothesis yields a different quantitative result for complex amplitudes. Suppose the absolute parallelogram residual of continuous, even $\psi$ with $\psi(0)=0$ and $\operatorname{Re}\psi\ge0$ is at most $\delta$ on all of $\mathbb R^2$. The functions $4^{-j}\psi(2^j k)$ are uniformly Cauchy, by applying the diagonal estimate at $2^jk$ and summing $\sum_{j\ge0}\delta/4^{j+1}=\delta/3$. In the limit the full parallelogram residual vanishes, and continuity yields $q(k)=c k^2$ with $\operatorname{Re}c\ge0$ and $\|\psi-q\|_\infty\le\delta/3$. The proof uses arbitrarily large frequencies. It does not infer a global estimate from noisy off-diagonal data collected on a finite band.
+
+### A long-chord counterexample to the real-time midpoint norm estimate
+
+Gemini §7.4 asserts a real-time one-step midpoint norm at most $1+Ch^2$ for smooth potentials with bounded derivatives. The following test works even with $A\in C_c^\infty(\mathbb R)$, as in its Theorem 7.2. Set $\sigma=\hbar/m>0$, $\gamma\ne0$, and use the exact slice kernel of that theorem,
+$$
+ K_h(x,y)=(2\pi i\sigma h)^{-1/2}
+ \exp\left[i\frac{(x-y)^2}{2\sigma h}+i\gamma (x-y)A((x+y)/2)\right].
+$$
+Choose $A(w)=a w^2/2$ for $|w|\le b$ with $a\ne0$, smoothly cut off outside a larger interval. Take $b>0$ small enough that $|\gamma a| b^3\le\pi/3$. At duration $h$ put $L=4/(\sigma h\gamma a)$ and restrict the endpoints to
+$x=L/2+s$, $y=-L/2+u$, $|s|,|u|\le b$. Their midpoints lie in the quadratic interval for every $h$. The phase there is precisely
+$$
+ \frac{(L+s-u)^2}{2\sigma h}
+ +\frac{\gamma a L}{8}(s+u)^2
+ +\underbrace{\frac{\gamma a}{8}(s-u)(s+u)^2}_{C(s,u)}.
+$$
+The mixed $su$ coefficient of the first two terms is $-1/(\sigma h)+\gamma a L/4=0$. Hence their sum is $F_h(s)+H_h(u)$, up to a constant absorbed in $F_h$. On the incoming interval take the unit vector $g_h(-L/2+u)=(2b)^{-1/2} e^{-iH_h(u)}$, zero elsewhere. Since $|C|\le |\gamma a|b^3\le\pi/3$, the real part of $e^{iC}$ is at least $1/2$. Removing the output phase and integrating over $|s|\le b$ gives
+$$
+ \|K_h g_h\|_2\ \ge\ \frac{b}{\sqrt{2\pi\sigma h}} .
+$$
+The upper estimate has the same power. With $U_h$ the free unitary and $S=\operatorname{supp} A$, the kernel of $K_h-U_h$ has absolute value at most $2(2\pi\sigma h)^{-1/2}$ and is supported on $(x+y)/2\in S$. Each row and each column has support of length at most $2|S|$. Schur's test gives $\|K_h\|\le 1+4|S|/\sqrt{2\pi\sigma h}$. Together these bounds prove $\|K_h\|=\Theta(h^{-1/2})$ for this compact smooth potential. The phase cancellation uses displacements of order $1/h$. A near-diagonal expansion on a fixed core misses the drifting inputs. By uniform boundedness, even the one-step family $K_{t/n}$ cannot converge strongly to the identity on all of $L^2$. The argument disproves the asserted norm estimate and its use to prove stability. The separate question of convergence of the particular matched powers $K_{t/n}^{\,n}$ requires an argument about those powers. As a positive control in one dimension, replacing the midpoint phase with the exact chord phase $\gamma\int_y^x A(w)dw$ conjugates the free propagator by the unitary multiplier $e^{i\gamma\int_0^x A(w)dw}$, giving norm one and exact composition at all durations.
+
+### Reproducing the three tests
+
+1. **Small jumps.** Set $K=1$, $d=0$ and total rate $a^{-2}$ at $\pm a$. Then $E=a^{-2}[3-4\operatorname{sinc}a+\operatorname{sinc}(2a)]$. Expanding both sinc functions gives $E/a^2\to1/10$.
+2. **Finite probes.** Set $(k_1,k_2)=(1,\sqrt2)$ and place total unit rate at $\pm2\pi\cdot408$. The first residual vanishes; the second is $2[1-\cos(2\pi(408\sqrt2-577))]^2$ while the interval average for $K=1$ equals $3$. Continued-fraction denominators of $\sqrt2$ extend this example to arbitrarily distant jumps.
+3. **Midpoint phase.** In units $\sigma=\gamma=a=1$ take $b=1/2$, $L=4/h$. The incoming chirp can be chosen with $H_h(u)=(-Lu+u^2)/h$. Expanding the polynomial above leaves $F_h(s)=(L^2/2+Ls+s^2)/h$ and $C=(s-u)(s+u)^2/8$. The lower bound at $h=10^{-3}$ exceeds $6.30$ for a unit input. With the chord prescription the norm equals one for the same potential.
+
+**Sources and scope.** The input is the supplied *Per-Slice Center-of-Mass Separation, Jump Bounds, Boost–Translation Phase Forcing, and Magnetic Ordering*, Theorems 2.1 and 3.1, Proposition 7.3 and §7.4 (PDF SHA-256 `c7a535e3d135bd1d26798d26122f6925e3118b9cbc4ce0186078cd922e57b211`). Those results supply the exact two-frequency residuals and the midpoint kernel tested above. The interval estimates and long-chord calculation are derived here. The repository's [normalization paper](../../docs/path-integral-normalization/main.md) §2 computes Gaussian composition, the [composition note](composition-forcing-vs-compatibility.md) §8 distinguishes action-scale existence from mass matching, and the [ordering notebook](../../notebooks/ordering-unitarity-dilation-generator.md) separates formal symmetry from evolution on the Hilbert space.
