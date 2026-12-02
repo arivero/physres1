@@ -5,6 +5,8 @@ Newtonian mechanics through action principles, Dirac notation, path integrals,
 deformation quantization, and renormalization — with parallel Lean 4
 formalization of key theorems.
 
+**Long chords in magnetic midpoint time slicing** gives a smooth potential for which the one-step norm grows as the inverse square root of the duration. A gauge-covariant unitary discretization converges under independent time and space refinement. [Paper](papers/magnetic-midpoint/main.md) · [PDF](papers/magnetic-midpoint/main.pdf)
+
 ---
 
 ## What This Is
