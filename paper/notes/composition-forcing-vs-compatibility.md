@@ -8,6 +8,9 @@
 
 ## Executive Summary
 
+**14 December 2026.** For the action-scale claim, see the interacting
+strong-convergence criterion and the free limiting example in §8.4.
+
 The project claims "composition forces structure" (e.g., P4.2 forces ℏ-necessity, half-density measure, d/2 normalization). Investigation into quantum groups and lattice regularization reveals a sharper distinction:
 
 **Composition FORCES some structures (uniqueness).**
@@ -28,7 +31,7 @@ This note clarifies the distinction and its implications.
 
 **Examples from project:**
 - **P4.2 forces d/2 normalization:** Given composition law K_{t₁+t₂} = ∫K₁K₂ and dimensional homogeneity [K]=L^{-d}, the normalization exponent is uniquely d/2. No other exponent satisfies the functional equation.
-- **P4.2 forces the existence of an action scale:** Within the kernel class (C)+(L)+(I)+(D), the phase needs a constant κ with [κ] = action; κ → 0 loses the identity limit and κ → ∞ loses dynamical content. Every positive κ composes, so composition leaves the value of κ free. Equality of κ across systems and its numerical value need separate premises and a measurement (§8).
+- **A positive limiting action scale under strong convergence:** For the normalized interacting products in §8.4, existence at a prescribed time forces a positive finite limit under the stated regularity. At each positive scale the resulting evolution composes. Equality across systems and calibration have their own premises (§8).
 - **P4.2 forces exponential weight:** Among all functional forms w(κ,t), only Gaussian e^{iS/κ} preserves composition (other forms break semigroup property).
 
 **Characteristic:** Single, determinate answer.
@@ -285,9 +288,34 @@ Compounding with rate \(\gamma\) over a step \(a\) uses the factor \(1+ar_a\) wi
 \]
 for every \(\gamma\), including \(\gamma\to0\). The exact flow (Picard iteration) composes in the same way, while a finite Runge–Kutta step acquires new terms under blocking (two explicit-midpoint steps differ from one double step by \(h^3[f'f'f+\tfrac14f''(f,f)]\); papers/rooted-tree-bookkeeping, §3.3). Composition is therefore compatible with a free continuous parameter whose value is set by data. The analogue for quantum kernels is the free trial action \(s>0\). Composition alone neither excludes \(\gamma=0\) nor fixes \(\gamma\).
 
-The classical value is excluded only inside the kernel class (C)+(L)+(I)+(D) of Proposition P4.2, where \(s\to0\) loses the distributional identity limit, so a positive action constant must exist. Classical Hamiltonian flow also composes, as a map on phase space. The step from "composition" to "a positive action constant" therefore uses the premise that evolution is a configuration-space kernel with a nondegenerate identity limit.
+For the free particle the multiplier on \(L^2(\mathbb R)\) is
+\(\exp[-isT\xi^2/(2m)]\). As \(s\to0^+\) it tends strongly to the identity
+at every fixed \(T\) by dominated convergence. This gives a composing
+identity group with the distributional identity kernel. The free
+identity limit and the requirement of strong convergence for interacting
+slices are distinct premises.
 
-**Conjecture (refinement necessity).** Every composition-compatible refinement of action-based dynamics that acts on configuration-space amplitudes and has an identity limit carries a positive action constant. The proposition proves this for the free translation-invariant class; no proof is available beyond it, and the classical compounding and Picard examples show that composition without the kernel premise admits families without such a constant.
+#### Interacting real-time refinement
+
+Rescale the objective to \(aS_N\) and use the regulator
+\(\tilde\epsilon\) with units of action times time. The resulting phase is
+\(aS_N/\tilde\epsilon=S_N/h\) with \(h=\tilde\epsilon/a\).
+This gives action units for \(h\) in the corrected 1998 construction.
+Free decimation adds the two fine regulators exactly.
+
+For a bounded nonconstant \(V\) with Lipschitz derivative, the symmetric
+and left-endpoint products at any prescribed \(T>0\) have a strong
+\(L^2\) limit exactly when \(h_k\) tends to a finite positive value as the
+mesh shrinks. The proof follows the accumulated classical impulse of a
+packet launched at rest through the actual discrete factors. A sequence
+with vanishing action scale and strong state convergence has momentum
+tending to zero in distributions, which conflicts with the packet estimate.
+For a bounded nonconstant Lipschitz \(V\), the same criterion holds on a
+common time grid when the limit is strongly continuous throughout a time
+interval. The periodically joined harmonic wells give spatial reflection
+at half a period with \(h_k\to0\), illustrating why the time hypothesis
+matters. See Sections 7–9 and 13–15 of the
+[decimation manuscript (PDF)](https://github.com/arivero/chatpublic/blob/61596b940d9f49503964dd1e772836b3ca20507d/discussions/2026-12-14-feynman-decimation/Feynman_decimation.pdf).
 
 ### 8.5 Equality across systems
 
@@ -303,7 +331,7 @@ Equality across systems thus follows from interaction plus a classical-limit pre
 
 | Question | Evidence | Status |
 |---|---|---|
-| Existence of a positive action constant | Proposition P4.2 in the kernel class (C)+(L)+(I)+(D) | Proved in the free translation-invariant class; conjectural beyond it (§8.4) |
+| Existence of a positive limiting action scale | Strong convergence of the normalized one-dimensional interacting slices | Proved under the regularity and time hypotheses in §8.4 |
 | Equality across systems | Proposition of §8.5 (interaction + classical limit) | Proved under that premise; composition alone allows unequal constants |
 | Numerical value | Phase or weight against an independent mechanical action (§8.3) | Experimental; composition leaves it free |
 
