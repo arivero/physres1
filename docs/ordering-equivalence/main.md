@@ -95,25 +95,31 @@ Symmetrizing:
 
 ## 3.2 Half-Density Ordering
 
-Densitize the wavefunction \(\psi = m^{1/4}\phi\), where \(\phi\) is a half-density. The kinetic operator acts on \(\phi\) as:
+Write the scalar wavefunction as \(\psi = m^{-1/4}\phi\), where \(\phi\) is a half-density, normalized with the flat measure \(dq\). The kinetic operator of the metric \(m(q)\,dq^2\) acts on \(\phi\) as:
 \[
 \hat H_{\mathrm{HD}}
-= -\frac{\hbar^2}{2}(m^{-1/4})^{-1}\frac{\partial}{\partial q}(m^{-1/2})\frac{\partial}{\partial q}(m^{-1/4})^{-1}
-+ V(q).
+= -\frac{\hbar^2}{2}\,m^{-1/4}\frac{\partial}{\partial q}\,m^{-1/2}\,\frac{\partial}{\partial q}\,m^{-1/4}
++ V(q)
+= -\frac{\hbar^2}{2}\,f^{1/4}\frac{\partial}{\partial q}\,f^{1/2}\,\frac{\partial}{\partial q}\,f^{1/4}
++ V(q),
 \]
-Expanding (with \(f=1/m\)):
+with \(f=1/m\). Expanding step by step:
 \[
-(m^{-1/4})^{-1} = m^{1/4},
+\frac{\partial}{\partial q}\big(f^{1/4}\phi\big) = f^{1/4}\phi' + \tfrac14 f^{-3/4}f'\phi,
 \qquad
-(m^{-1/2})' = -\frac{1}{2}m^{-3/2}m' = \frac{1}{2}m^{-1/2}f'.
+f^{1/2}\frac{\partial}{\partial q}\big(f^{1/4}\phi\big) = f^{3/4}\phi' + \tfrac14 f^{-1/4}f'\phi,
 \]
-Working through the derivatives:
+\[
+f^{1/4}\frac{\partial}{\partial q}\Big(f^{3/4}\phi' + \tfrac14 f^{-1/4}f'\phi\Big)
+= f\phi'' + f'\phi' + \tfrac14 f''\phi - \tfrac1{16}\frac{(f')^2}{f}\phi .
+\]
+Therefore:
 \[
 \hat H_{\mathrm{HD}}
 = -\frac{\hbar^2}{2}f(q)\frac{\partial^2}{\partial q^2}
 -\frac{\hbar^2}{2}f'(q)\frac{\partial}{\partial q}
 -\frac{\hbar^2}{8}f''(q)
--\frac{\hbar^2}{32}\frac{(f')^2}{f}
++\frac{\hbar^2}{32}\frac{(f')^2}{f}
 + V(q).
 \]
 
@@ -126,36 +132,37 @@ Working through the derivatives:
 **Layer 3 (Scalar potential):** They differ in the O(ℏ²) scalar:
 \[
 V_{\mathrm{HD}} - V_{\mathrm{LR}}
-= -\frac{\hbar^2}{8}f''(q) - \frac{\hbar^2}{32}\frac{(f')^2}{f} + \frac{\hbar^2}{4}f''(q)
-= \frac{\hbar^2}{8}f''(q) - \frac{\hbar^2}{32}\frac{(f')^2}{f}.
+= -\frac{\hbar^2}{8}f''(q) + \frac{\hbar^2}{32}\frac{(f')^2}{f} + \frac{\hbar^2}{4}f''(q)
+= \frac{\hbar^2}{8}f''(q) + \frac{\hbar^2}{32}\frac{(f')^2}{f}.
 \]
 
 ## 3.4 Observable Test: PDM Harmonic Oscillator
 
-Take \(f(q) = 1 + \alpha q^2\), where \(\alpha\) has dimensions \([\alpha] = L^{-2}\), and \(V(q) = \frac{1}{2}m\omega^2 q^2\). Introduce the **dimensionless** parameter \(\alpha_0 = \alpha\,a^2\), where \(a = \sqrt{\hbar/(m\omega)}\) is the oscillator length. From the Layer 3 difference in §3.3 with \(f'' = 2\alpha\) and \((f')^2/f \approx 4\alpha^2 q^2\) (to leading order in \(\alpha\)):
+Take \(f(q) = (1 + \alpha q^2)/m_0\), where \(\alpha\) has dimensions \([\alpha] = L^{-2}\), and \(V(q) = \frac{1}{2}m_0\omega^2 q^2\). Introduce the **dimensionless** parameter \(\alpha_0 = \alpha\,a^2\), where \(a = \sqrt{\hbar/(m_0\omega)}\) is the oscillator length. From the Layer 3 difference in §3.3 with \(f'' = 2\alpha/m_0\) and \((f')^2/f \approx 4\alpha^2 q^2/m_0\) (to leading order in \(\alpha\)):
 \[
 \delta V = V_{\mathrm{HD}} - V_{\mathrm{LR}}
-= \frac{\hbar^2\alpha}{4} - \frac{\hbar^2\alpha^2 q^2}{8} + O(\alpha^3).
+= \frac{\hbar^2\alpha}{4m_0} + \frac{\hbar^2\alpha^2 q^2}{8m_0} + O(\alpha^3).
 \]
-Rewriting in oscillator units (\(q = a\,\tilde{q}\), \(\hbar^2\alpha = \hbar\omega\,\alpha_0\)):
+Rewriting in oscillator units (\(q = a\,\tilde{q}\), \(\hbar^2\alpha/m_0 = \hbar\omega\,\alpha_0\)):
 \[
-\delta V = \frac{\hbar\omega\,\alpha_0}{4} - \frac{\hbar\omega\,\alpha_0^2\,\tilde{q}^2}{8} + O(\alpha_0^3).
+\delta V = \frac{\hbar\omega\,\alpha_0}{4} + \frac{\hbar\omega\,\alpha_0^2\,\tilde{q}^2}{8} + O(\alpha_0^3).
 \]
-The \(O(\alpha_0)\) term is a constant (\(q\)-independent) shift affecting all energy levels equally. For energy *gaps* \(E_n - E_0\) (the spectroscopically relevant observable), this constant cancels and the leading ordering correction is:
+The \(O(\alpha_0)\) term is a constant (\(q\)-independent) shift affecting all energy levels equally. For energy *gaps* \(E_n - E_0\) (the spectroscopically relevant observable), this constant cancels. With \(\langle n|\tilde q^2|n\rangle = n+\tfrac12\) in the unperturbed oscillator states, the leading ordering correction is:
 \[
 \delta(E_n - E_0)^{(\mathrm{HD}-\mathrm{LR})}
-= -\frac{\hbar\omega\,\alpha_0^2\,n}{16} + O(\alpha_0^3).
+= +\frac{\hbar\omega\,\alpha_0^2\,n}{8} + O(\alpha_0^3).
 \]
+At this order the ordering term is a common frequency renormalization, \(\omega^2 \to \omega^2(1+\alpha_0^2/4)\), so it rescales every gap by the same factor and leaves gap ratios unchanged.
 
 **Numerical estimate (GaAs quantum well parameters):**
 - \(\hbar\omega \sim 10\) meV, \(m^* \approx 0.067\,m_e\), oscillator length \(a \approx 10\) nm,
 - \(\alpha_0 \sim 0.1\)–\(0.3\) (dimensionless; corresponding to \(\alpha \sim 0.001\)–\(0.003\) nm\(^{-2}\)),
-- \(\lvert\delta(E_1 - E_0)\rvert \sim \hbar\omega\,\alpha_0^2/16 \sim 0.006\)–\(0.06\) meV.
+- \(\lvert\delta(E_1 - E_0)\rvert \sim \hbar\omega\,\alpha_0^2/8 \sim 0.013\)–\(0.11\) meV.
 
-This is **below** typical experimental energy resolution (\(\sim 0.1\) meV), confirming that Layer 3 differences are **physically unmeasurable** in this system for spectroscopic observables. (The absolute energy shift \(\alpha_0\hbar\omega/4 \sim 0.25\)–\(0.75\) meV is larger but spectroscopically irrelevant since it is level-independent.)
+This is **below** typical experimental energy resolution (\(\sim 0.1\) meV) for \(\alpha_0 \lesssim 0.25\) and reaches it at the upper end of the range. Layer 3 differences are therefore small in this system and hard to resolve spectroscopically, since a uniform rescaling of the gaps is degenerate with the value of \(\omega\). (The absolute energy shift \(\alpha_0\hbar\omega/4 \sim 0.25\)–\(0.75\) meV is larger but spectroscopically irrelevant since it is level-independent.)
 
 **Proposition OE-P1.2 (Deformation equivalence is physical).**
-First-order (\(O(\alpha_0)\)) corrections to energy *gaps* vanish identically (the \(O(\alpha_0)\) shift is a constant, affecting all levels equally). The \(O(\alpha_0^2)\) gap correction is unmeasurably small in realistic parameter regimes (\(\sim 0.006\)–\(0.06\) meV for GaAs, vs. \(\sim 0.1\) meV resolution). Left-right symmetric and half-density prescriptions agree on Layers 1 and 2 (principal symbol + connection), differing only in the \(O(\hbar^2)\) scalar potential (Layer 3), which produces negligible observable effects.
+First-order (\(O(\alpha_0)\)) corrections to energy *gaps* vanish identically (the \(O(\alpha_0)\) shift is a constant, affecting all levels equally). The \(O(\alpha_0^2)\) gap correction, \(\hbar\omega\,\alpha_0^2 n/8\), is small in realistic parameter regimes (\(\sim 0.013\)–\(0.11\) meV for GaAs at \(n=1\), vs. \(\sim 0.1\) meV resolution) and acts as a common rescaling of all gaps. Left-right symmetric and half-density prescriptions agree on Layers 1 and 2 (principal symbol + connection), differing only in the \(O(\hbar^2)\) scalar potential (Layer 3), which produces negligible observable effects.
 
 # 4. Worked Example — Curved Configuration Space
 
@@ -341,7 +348,7 @@ The four-layer stratification provides a clear answer to the question: "When are
 
 **Layer 2 (Connection):** Not scheme-dependent for geometric prescriptions—half-density, Weyl, and other "natural" orderings all incorporate the same connection term (e.g., \(\propto f'(q)\) in PDM systems, \(\propto \partial_i\ln|g|\) on curved manifolds). This layer is **universal** within the class of geometric quantizations.
 
-**Layer 3 (Scalar potential):** Measurable in principle, but typically **unmeasurably small** in realistic systems. The PDM harmonic oscillator example (Section 3.4) showed that the energy-gap shift between LR symmetric and half-density orderings is \(|\delta(E_1 - E_0)| \sim 0.006\)–\(0.06\) meV for GaAs quantum well parameters (dimensionless parameter \(\alpha_0 \sim 0.1\)–\(0.3\)), well below experimental resolution (\(\sim 0.1\) meV). Similarly, the curvature-potential coefficient difference (Section 4.3) produces effects that are negligible unless the curvature radius is comparable to the de Broglie wavelength.
+**Layer 3 (Scalar potential):** Measurable in principle, but typically **unmeasurably small** in realistic systems. The PDM harmonic oscillator example (Section 3.4) showed that the energy-gap shift between LR symmetric and half-density orderings is \(|\delta(E_1 - E_0)| \sim 0.013\)–\(0.11\) meV for GaAs quantum well parameters (dimensionless parameter \(\alpha_0 \sim 0.1\)–\(0.3\)), at or below experimental resolution (\(\sim 0.1\) meV), and is a uniform rescaling of the gaps at this order. Similarly, the curvature-potential coefficient difference (Section 4.3) produces effects that are negligible unless the curvature radius is comparable to the de Broglie wavelength.
 
 **Layer 4 (Domain):** **Always measurable** when present—self-adjoint extension parameters (e.g., boundary conditions for contact interactions, delta-extension data) are independent of ordering and can have O(1) effects on spectra and scattering. However, Layer 4 is not an "ordering ambiguity" but rather a separate physical input.
 
@@ -397,6 +404,10 @@ Quantum operator ordering is not an "ambiguity" to be resolved, but rather a **g
 The half-density prescription plays the role of a "canonical gauge" (analogous to Lorenz gauge in electromagnetism): it is geometrically natural, makes the connection term manifest, and simplifies calculations, but other gauges are equally valid. The physical content—eigenvalues, scattering amplitudes, expectation values—is gauge-invariant.
 
 This ordering-equivalence structure is one instance of the broader **Refinement Compatibility Principle**: physical predictions must survive controlled changes of partition, representation, and scale, with the equivalence class (not a particular representative) serving as the invariant object.
+
+# Erratum (16 December 2026)
+
+Sections 3.2–3.4 of the version published on 21 February 2026 contained a sign error. The half-density operator was printed with inverse powers of the mass, and its scalar term was given as \(-\frac{\hbar^2}{32}(f')^2/f\). The correct term is \(+\frac{\hbar^2}{32}(f')^2/f\), as the expansion now shown in §3.2 gives. Consequently \(V_{\mathrm{HD}}-V_{\mathrm{LR}} = \frac{\hbar^2}{8}f'' + \frac{\hbar^2}{32}(f')^2/f\), and the gap correction of the oscillator example is \(+\hbar\omega\,\alpha_0^2 n/8\). The earlier text had \(-\hbar\omega\,\alpha_0^2 n/16\), which also missed a factor of two: \(\hbar\omega\,\alpha_0^2/16\) is the shift of the ground level, and each quantum adds \(\hbar\omega\,\alpha_0^2/8\). The estimate for GaAs becomes \(0.013\)–\(0.11\) meV. The mass \(m_0\) is now written explicitly in \(f\) and in the conversion to oscillator units. The statements that Layers 1 and 2 agree and that the first-order correction to gaps vanishes are unaffected.
 
 # References
 
