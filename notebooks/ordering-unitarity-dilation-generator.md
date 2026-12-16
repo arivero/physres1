@@ -122,3 +122,46 @@ classical symbol H=qp, formal symmetry in L^2(R, dq) requires alpha = 1/2
 Essential self-adjointness (and hence unitarity of the generated group) additionally
 depends on the configuration space: it holds on R_+ via the dilation group, but on R
 the singularity at q=0 creates a one-parameter family of self-adjoint extensions.
+
+## Correction (16 December 2026, issue #11)
+
+The statement above that H_{1/2} on C_c^infty(R\{0}) has deficiency indices (1,1), with
+a one-parameter family of self-adjoint extensions linking the two half-lines, is wrong.
+The indices are (0,0): the operator is essentially self-adjoint on that domain.
+
+Proof. Define W: L^2(R, dq) -> L^2(R, dx) (+) L^2(R, dx) by
+
+    (W psi)_+(x) = e^{x/2} psi(e^x),      (W psi)_-(x) = e^{x/2} psi(-e^x).
+
+W is unitary, since dq = e^x dx on each half-line. It maps C_c^infty(R\{0}) onto
+C_c^infty(R) (+) C_c^infty(R). With A = -i*hbar*(q d/dq + 1/2),
+
+    d/dx [e^{x/2} psi(+-e^x)] = e^{x/2} [ (1/2) psi + q psi'(q) ]   at q = +-e^x,
+
+so W A W^{-1} = (-i*hbar d/dx) (+) (-i*hbar d/dx). On C_c^infty(R) the operator
+-i*hbar d/dx is essentially self-adjoint: the deficiency equations u' = -+u/hbar have
+the solutions e^{-+x/hbar}, and neither is square integrable on the whole line. Hence
+both deficiency subspaces are trivial, in each sector.
+
+Consequences.
+- There is no U(1) boundary parameter at q = 0. That point is x = -infinity in both
+  sectors, not a finite boundary.
+- The closure of A has domain W^{-1}( H^1(R) (+) H^1(R) ). The dilation group it
+  generates is unique and preserves the positive and the negative half-line.
+- The distributional solutions |q|^{-1/2 -+ 1/hbar} of the deficiency equations on the
+  punctured line fail to be square integrable at q = 0 or at infinity, in agreement
+  with the count above.
+- Lines 103-104 and the Scope Disclaimer should therefore read: essential
+  self-adjointness holds on R_+ and on R\{0} alike.
+
+What stands. The symmetry computation is correct: for H_alpha = -i*hbar*(q d/dq + 1 - alpha),
+<u, H_alpha v> - <H_alpha u, v> = i*hbar*(2*alpha - 1)*<u, v>, so symmetry selects
+alpha = 1/2 within this fixed-measure family. The Safe Claim is unchanged.
+
+Regression calculation at first order in hbar. In the convention
+Op_tau(a)u(x) = (2 pi hbar)^{-1} int e^{i(x-y)p/hbar} a((1-tau)x + tau y, p) u(y) dy dp,
+Op_tau(qp) = -i*hbar*(q d/dq + tau), so tau = 1 - alpha. Left ordering (tau = 0) has
+q *_L p = qp, Weyl ordering (tau = 1/2) has q *_W p = qp + i*hbar/2. The exact transport
+on polynomials is Op_tau(a) = Op_{1/2}( exp(i*hbar*(1/2 - tau) d_q d_p) a ); on a = qp it
+gives qp + i*hbar*(1/2 - tau), which reproduces Op_tau(qp).
+

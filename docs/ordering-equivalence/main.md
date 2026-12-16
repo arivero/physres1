@@ -74,15 +74,15 @@ Different quantization prescriptions yield different operators.
 Symmetrize the kinetic term via the anticommutator (left-right symmetric prescription):
 \[
 \hat H_{\mathrm{LR}}
-= \frac{1}{2}\left[\frac{1}{m(q)}\hat p^2 + \hat p^2 \frac{1}{m(q)}\right] + V(q).
+= \frac{1}{2}\left[\frac{1}{2m(q)}\hat p^2 + \hat p^2 \frac{1}{2m(q)}\right] + V(q).
 \]
-(This is sometimes loosely called "Weyl ordering" in the physics literature, but differs from true Weyl quantization, which would give the totally symmetric form \(\frac{1}{4}(f\hat p^2 + 2\hat p f \hat p + \hat p^2 f)\) with scalar potential \(-\frac{\hbar^2}{8}f''\) instead of \(-\frac{\hbar^2}{4}f''\). The left-right form is simpler to compute and suffices for the Layer 3 comparison.)
+(This is sometimes loosely called "Weyl ordering" in the physics literature, but differs from true Weyl quantization, which would give the totally symmetric form \(\frac{1}{8}(f\hat p^2 + 2\hat p f \hat p + \hat p^2 f)\) with scalar potential \(-\frac{\hbar^2}{8}f''\) instead of \(-\frac{\hbar^2}{4}f''\). The left-right form is simpler to compute and suffices for the Layer 3 comparison.)
 Expanding with \(\hat p = -i\hbar \partial/\partial q\) and \(f(q):=1/m(q)\):
 \[
-\frac{1}{m(q)}\hat p^2 = -\frac{\hbar^2}{2} f(q)\frac{\partial^2}{\partial q^2},
+\frac{1}{2m(q)}\hat p^2 = -\frac{\hbar^2}{2} f(q)\frac{\partial^2}{\partial q^2},
 \]
 \[
-\hat p^2\frac{1}{m(q)} = -\frac{\hbar^2}{2}\left[f''(q) + 2f'(q)\frac{\partial}{\partial q} + f(q)\frac{\partial^2}{\partial q^2}\right].
+\hat p^2\frac{1}{2m(q)} = -\frac{\hbar^2}{2}\left[f''(q) + 2f'(q)\frac{\partial}{\partial q} + f(q)\frac{\partial^2}{\partial q^2}\right].
 \]
 Symmetrizing:
 \[
@@ -252,37 +252,73 @@ where \(\{f,g\} = \partial_q f\,\partial_p g - \partial_p f\,\partial_q g\) is t
 
 The Moyal product corresponds to **Weyl ordering**: the operator \(\widehat{f \star g}\) is the Weyl quantization of the product \(f \star g\).
 
-## 5.2 Vey Product and Ordering Equivalence
+## 5.2 Standard Ordering, the \(\tau\) Family and Equivalence
 
-Other star products (e.g., the Vey product, standard-ordered product) differ from Moyal by terms of order \(\hbar^2\). For instance, the **standard-ordered** (or **Wick**) product can be written as:
+Orderings of polynomial symbols are conveniently indexed by \(\tau\in[0,1]\):
+\[
+\operatorname{Op}_\tau(a)u(x)
+=\frac{1}{2\pi\hbar}\int e^{i(x-y)p/\hbar}\,a\big((1-\tau)x+\tau y,\,p\big)\,u(y)\,dy\,dp .
+\]
+Standard ordering (\(\hat q\) to the left of \(\hat p\)) is \(\tau=0\) and Weyl ordering is \(\tau=1/2\). The monomial \(qp\) is the simplest test:
+\[
+\operatorname{Op}_\tau(qp)=-i\hbar\left(q\frac{\partial}{\partial q}+\tau\right).
+\]
+The star product of the standard ordering is
 \[
 f \star_{\mathrm{std}} g
-= fg + \frac{i\hbar}{2}\{f,g\} - \frac{\hbar^2}{4}\{\{f,g\}\} + O(\hbar^3).
+= f\exp\!\left(-i\hbar\,\overleftarrow{\partial_p}\,\overrightarrow{\partial_q}\right)g
+= fg - i\hbar\,\partial_p f\,\partial_q g + O(\hbar^2),
 \]
-The difference is:
+so that
+\[
+q\star_{\mathrm{std}}p = qp,
+\qquad
+q\star_{\mathrm{Moyal}}p = qp+\frac{i\hbar}{2}.
+\]
+The two products differ already at order \(\hbar\):
 \[
 f \star_{\mathrm{std}} g - f \star_{\mathrm{Moyal}} g
-= -\frac{\hbar^2}{8}\{\{f,g\}\} + O(\hbar^3).
+= -\frac{i\hbar}{2}\left(\partial_q f\,\partial_p g+\partial_p f\,\partial_q g\right) + O(\hbar^2).
 \]
+The difference is symmetric in \(f\) and \(g\). The antisymmetric parts agree, so both products give \(f\star g-g\star f=i\hbar\{f,g\}+O(\hbar^2)\) and induce the same Poisson bracket.
 
-**Proposition OE-P1.4 (Star products related by automorphism).**
-Two star products \(\star\) and \(\star'\) on the same classical phase space are **equivalent** if there exists an invertible linear map \(T: C^\infty(\mathbb R^{2d}) \to C^\infty(\mathbb R^{2d})\) such that:
+**Proposition OE-P1.4 (Star products related by an equivalence).**
+Two star products \(\star\) and \(\star'\) on the same classical phase space are **equivalent** if there exists a formal series of differential operators \(T=1+\sum_{k\ge1}\hbar^kT_k\) such that:
 \[
 T(f \star g) = T(f) \star' T(g).
 \]
-In the deformation-quantization framework, such a \(T\) is a **gauge transformation** or **equivalence** of quantizations. Different orderings (Weyl, standard, etc.) are related by such transformations, which modify only the \(O(\hbar^2)\) terms (Layer 3).
-
-## 5.3 Conjugation and the Equivalence Class
-
-Concretely, if \(\hat H_W\) is the Weyl-ordered Hamiltonian and \(\hat H_{\mathrm{std}}\) is the standard-ordered Hamiltonian, they are related by a unitary transformation (in the case of self-adjoint operators) or by a formal power-series conjugation (in the formal deformation setting):
+In the deformation-quantization framework, such a \(T\) is a **gauge transformation** or **equivalence** of quantizations. For the \(\tau\) family it is explicit:
 \[
-\hat H_{\mathrm{std}}
-= \hat U^\dagger \hat H_W \hat U,
+T_\tau=\exp\!\left(i\hbar\left(\tfrac12-\tau\right)\partial_q\partial_p\right),
+\qquad
+\operatorname{Op}_\tau(a)=\operatorname{Op}_{1/2}\big(T_\tau a\big).
 \]
-where \(\hat U = 1 + O(\hbar)\). The eigenvalues of \(\hat H_W\) and \(\hat H_{\mathrm{std}}\) differ by \(O(\hbar^2)\), which is the Layer 3 deformation freedom.
+On polynomial symbols the exponential terminates and the identity is exact. For example \(T_0(qp)=qp+\frac{i\hbar}{2}\), in agreement with \(\operatorname{Op}_0(qp)=-i\hbar\,q\,\partial_q\). For formal power series the identity is formal, and an analytic version needs function spaces and convergence hypotheses. Since \(T_\tau=1+O(\hbar)\), a change of ordering within this family changes the symbol from first order in \(\hbar\). For the real Hamiltonians quadratic in \(p\) considered in Sections 3 and 4, formal self-adjointness fixes the first-order (Layer 2) term, and the orderings that give symmetric operators differ only in the \(O(\hbar^2)\) scalar (Layer 3).
+
+## 5.3 Formal Equivalence, Symbol Transport and Unitary Equivalence
+
+Three statements about two orderings must be kept apart.
+
+1. **Formal equivalence of star products.** The map \(T_\tau\) intertwines the two products as formal series in \(\hbar\). This is a statement about symbols.
+2. **The same operator from transported symbols.** \(\operatorname{Op}_\tau(a)\) and \(\operatorname{Op}_{1/2}(T_\tau a)\) are one and the same operator. Two orderings represent the same operator once the symbol is corrected by \(T_\tau\).
+3. **Different operators from the same symbol.** Quantizing one uncorrected classical symbol with two orderings gives different operators, \(\operatorname{Op}_\tau(a)-\operatorname{Op}_{1/2}(a)=\operatorname{Op}_{1/2}\big((T_\tau-1)a\big)\). Their spectra can differ. In the example of Section 3 the difference is the Layer 3 scalar, and the gaps shift at order \(\alpha_0^2\).
+
+Unitary equivalence is a fourth and stronger statement: \(\hat H'=\hat U^\dagger\hat H\hat U\) with an actual unitary \(\hat U\) on the Hilbert space that maps the domain of \(\hat H'\) onto the domain of \(\hat H\). It preserves the spectrum exactly. The operators of item 3 are therefore unitarily equivalent only if their spectra coincide, and the formal map \(T_\tau\) by itself supplies no such unitary. The half-density transformation \(\psi=m^{-1/4}\phi\) of Section 3.2 is a genuine unitary from \(L^2(dq)\) to \(L^2(m^{1/2}dq)\). It changes the representation of one operator and leaves its spectrum unchanged.
+
+The monomial \(qp\) illustrates each point. The family \(H_\alpha=-i\hbar\left(q\,\partial_q+1-\alpha\right)\), that is \(\tau=1-\alpha\), satisfies on \(C_c^\infty(\mathbb R\setminus\{0\})\)
+\[
+\langle u,H_\alpha v\rangle-\langle H_\alpha u,v\rangle = i\hbar\,(2\alpha-1)\,\langle u,v\rangle ,
+\]
+so only \(\alpha=1/2\) is symmetric. Its members differ by the constants \(i\hbar(\alpha-\tfrac12)\), which no unitary conjugation can produce. For \(\alpha=1/2\) the operator \(A=-i\hbar\left(q\,\partial_q+\tfrac12\right)\) with domain \(C_c^\infty(\mathbb R\setminus\{0\})\) is essentially self-adjoint on \(L^2(\mathbb R,dq)\). To see this, use the unitary map to logarithmic coordinates,
+\[
+(W\psi)_\pm(x)=e^{x/2}\,\psi(\pm e^{x}),
+\qquad
+W:\ L^2(\mathbb R,dq)\to L^2(\mathbb R,dx)\oplus L^2(\mathbb R,dx).
+\]
+It takes the domain onto \(C_c^\infty(\mathbb R)\oplus C_c^\infty(\mathbb R)\) and gives \(WAW^{-1}=(-i\hbar\,\partial_x)\oplus(-i\hbar\,\partial_x)\). The deficiency equations have the solutions \(e^{\pm x/\hbar}\), neither of which is square integrable on the line, so the deficiency indices are \((0,0)\). The point \(q=0\) is \(x=-\infty\) in both sectors and carries no boundary parameter. The closure has domain \(W^{-1}\big(H^1(\mathbb R)\oplus H^1(\mathbb R)\big)\), and the unique dilation group preserves the two half-lines.
 
 **Heuristic OE-H1.3 (Half-density as "Lorenz gauge" for ordering).**
-Just as the Lorenz gauge condition \(\partial^\mu A_\mu = 0\) in electromagnetism selects a convenient representative within the gauge-equivalence class (without breaking gauge invariance), the half-density prescription selects a **canonical representative** within the ordering-equivalence class. The physical content (eigenvalues, scattering amplitudes) is gauge-invariant, but the half-density choice simplifies calculations by making the connection term (Layer 2) manifest and minimizing scheme-dependent corrections (Layer 3).
+Just as the Lorenz gauge condition \(\partial^\mu A_\mu = 0\) in electromagnetism selects a convenient representative within the gauge-equivalence class (without breaking gauge invariance), the half-density prescription selects a **canonical representative** within the ordering-equivalence class. Once the symbol is transported together with the ordering (item 2 of Section 5.3), the operator and its physical content (eigenvalues, scattering amplitudes) are unchanged, and the half-density choice simplifies calculations by making the connection term (Layer 2) manifest and minimizing scheme-dependent corrections (Layer 3).
 
 # 6. Time-Slicing Prescriptions and Path Integrals
 
@@ -408,6 +444,8 @@ This ordering-equivalence structure is one instance of the broader **Refinement 
 # Erratum (16 December 2026)
 
 Sections 3.2–3.4 of the version published on 21 February 2026 contained a sign error. The half-density operator was printed with inverse powers of the mass, and its scalar term was given as \(-\frac{\hbar^2}{32}(f')^2/f\). The correct term is \(+\frac{\hbar^2}{32}(f')^2/f\), as the expansion now shown in §3.2 gives. Consequently \(V_{\mathrm{HD}}-V_{\mathrm{LR}} = \frac{\hbar^2}{8}f'' + \frac{\hbar^2}{32}(f')^2/f\), and the gap correction of the oscillator example is \(+\hbar\omega\,\alpha_0^2 n/8\). The earlier text had \(-\hbar\omega\,\alpha_0^2 n/16\), which also missed a factor of two: \(\hbar\omega\,\alpha_0^2/16\) is the shift of the ground level, and each quantum adds \(\hbar\omega\,\alpha_0^2/8\). The estimate for GaAs becomes \(0.013\)–\(0.11\) meV. The mass \(m_0\) is now written explicitly in \(f\) and in the conversion to oscillator units. The statements that Layers 1 and 2 agree and that the first-order correction to gaps vanishes are unaffected.
+
+Sections 5.2–5.3 were also corrected on the same date. The earlier text said that the standard-ordered and Moyal products differ only at order \(\hbar^2\) and that the two Hamiltonians are unitarily conjugate while their eigenvalues differ. The products differ at order \(\hbar\) in their symmetric part, as \(q\star p\) shows, and unitary conjugacy preserves the spectrum exactly. Section 5.3 now separates formal equivalence, equality of operators after symbol transport, and unitary equivalence, and records that the symmetric dilation generator is essentially self-adjoint on the punctured line. Section 3.1 writes the factor \(1/2\) of the kinetic term consistently.
 
 # References
 
