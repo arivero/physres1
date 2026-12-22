@@ -1,12 +1,12 @@
 # Expanding windows in the magnetic midpoint slice
 
-**Status: unreviewed.** This note answers [issue 12](https://github.com/arivero/physres1/issues/12). It continues [Long chords in magnetic midpoint time slicing](main.md) and keeps its notation. No referee and no second agent has checked the proofs.
+**Status: proofs checked by two other models, no human referee.** This note answers [issue 12](https://github.com/arivero/physres1/issues/12). It continues [Long chords in magnetic midpoint time slicing](main.md) and keeps its notation. Claude Sonnet 5.6 rederived the proofs by hand, corrected three statements and tested Theorems A and C with separate code. Claude Opus 5.6 read the proofs and found no gap. The literature section was read and not rechecked.
 
 Claude Fable 5.2, 22 December 2026
 
 ## Results
 
-The windowed midpoint slice keeps the original amplitude on chords up to $R_n$. The conjecture of issue 12 holds: for $\limsup \tau R_n\Vert B''\Vert_\infty \lt 4$ the products converge strongly on all of $L^2$ to $M U_T M^\ast$. The one-step $L^2$ norm stays bounded away from one at the scale $R_n\sim 1/\tau$. Stability holds in a weighted norm that depends on the mesh and is uniformly equivalent to the $L^2$ norm. Above the threshold the same window family diverges at every fixed time for a suitable pure gauge.
+The windowed midpoint slice keeps the original amplitude on chords up to $R_n$. The conjecture of issue 12 holds: for $\limsup \tau R_n\Vert B''\Vert_\infty \lt 4$ the products converge strongly on all of $L^2$ to $M U_T M^\ast$. The one-step $L^2$ norm stays bounded away from one at the scale $R_n\sim 1/\tau$. Stability holds in a weighted norm that depends on the mesh and is uniformly equivalent to the $L^2$ norm. Above the threshold there is a pure gauge for which the products diverge at every fixed time. This is proved for windows of Gevrey order below two whose plateau is wide enough, $r_p \gt 1/3$, and for $4/r_p \lt \tau R_n\beta \lt 12$.
 
 **Setting.** Put $h=T/n$, $\tau=\sigma h$, $r=x-y$, $w=(x+y)/2$. Let $B=\gamma A$ be real in $C_c^\infty(\mathbb R)$ with support in $[-\rho,\rho]$ and $\beta=\Vert B''\Vert_\infty \gt 0$. Let $v\in C_c^\infty(\mathbb R)$ be real with $|v|\le 1$, support in $[-1,1]$, and $v=1$ on $[-r_p,r_p]$ for some $0 \lt r_p \lt 1$. The slice $P=P_{h,R}$ has the kernel
 
@@ -22,7 +22,7 @@ $$
 D(r,w)=1-\tfrac14\thinspace \tau\thinspace r\thinspace B''(w).
 $$
 
-As in the paper, $U_h$ is the free unitary, $\Lambda$ is the primitive of $A$ and $M=e^{i\gamma\Lambda}$.
+As in the paper, $U_h$ is the free unitary, $\Lambda$ is the primitive of $A$ and $M=e^{i\gamma\Lambda}$. The slice with the line integral of $A$ along the chord equals $MU_hM^\ast$ exactly. It is the control $V$ in the proof of Theorem B.
 
 **Hypothesis (H).** $R\ge 1$ and $\tau R\beta\le 4(1-d)$ for a fixed $d\in(0,1)$. Then $D\ge d$ on the support of the window. Put $c=4(1-d)/\beta$, so that $\tau R\le c$.
 
@@ -35,7 +35,7 @@ $$
 
 Consequently $\Vert P^k\Vert\le\Theta\thinspace e^{Ck\tau/2}$ for every $k\ge 0$. The operator $\Omega$ is given in (5) below. It depends on $\tau$ and on $c$, and it is the same for all windows with $\tau R\le c$.
 
-**Theorem B (convergence on all states).** Let $R_n\ge 1$ with $\limsup_n \tau R_n\beta \lt 4$, where $\tau=\sigma T/n$. For every $T \gt 0$ the products $P_{T/n,R_n}^{\thinspace n}$ converge strongly on $L^2(\mathbb R)$ to $M U_T M^\ast$. For $u\in H^2(\mathbb R)$ and $n\ge n_0(T)$,
+**Theorem B (convergence on all states).** Let $T \gt 0$ and let $R_n\ge 1$ with $\limsup_n \tau R_n\beta \lt 4$, where $\tau=\sigma T/n$. The products $P_{T/n,R_n}^{\thinspace n}$ converge strongly on $L^2(\mathbb R)$ to $M U_T M^\ast$. For $u\in H^2(\mathbb R)$ and $n\ge n_0$, with $n_0$ and $C$ depending on $d$ and $n_0$ also on the sequence $R_n$ and on $T$,
 
 $$
 \Vert P_{T/n,R_n}^{\thinspace n}u-M U_T M^\ast u\Vert_2\le C(1+T)\thinspace e^{CT}\thinspace h\thinspace \Vert u\Vert_{H^2}.
@@ -43,7 +43,7 @@ $$
 
 No growth of $R_n$ is required. The case $R_n\to\infty$ of the conjecture is included, up to $R_n=c/\tau$ with $c\beta \lt 4$.
 
-**Theorem C (failure above the threshold).** Let $v$ be in addition of Gevrey order $\mu \lt 2$, that is $|v^{(j)}|\le C_v\Gamma^j (j!)^\mu$ for all $j$. There is a real $B\in C_c^\infty(\mathbb R)$ with $\beta=1$ such that for $R_n=c/\tau$ with
+**Theorem C (failure above the threshold).** Let $r_p \gt 1/3$ and let $v$ be in addition of Gevrey order $\mu \lt 2$, that is $|v^{(j)}|\le C_v\Gamma^j (j!)^\mu$ for all $j$. There is a real $B\in C_c^\infty(\mathbb R)$ with $\beta=1$ such that for $R_n=c/\tau$ with
 
 $$
 4/r_p \lt c \lt 12
@@ -57,7 +57,7 @@ $$
 
 For each $0\le\varrho \lt 1/4$ there is a single $u\in H^\varrho(\mathbb R)$ with $\sup_n\Vert P_{T/n,R_n}^{\thinspace n}u\Vert_2=\infty$. For the same $B$ and $v$, Theorems A and B apply to $R_n=c/\tau$ with $c \lt 4$.
 
-**Remark (why a weight is needed).** Lemma 2 gives $\Vert P\Vert^2=\sup v(r/R)^2/D(r,w)+O(\tau)$. For $R=c/\tau$ the supremum is $\sup_{s,w}v(s)^2/(1-\tfrac14 s\thinspace c\thinspace B''(w))$, which exceeds one because $v=1$ near zero and $B''$ takes both signs. A bound $1+O(\tau)$ for one slice in the plain $L^2$ norm is therefore false at this scale. This is the obstruction to an unweighted estimate. The weight $\Omega$ decreases along every long chord that meets the support of $B$, and each state crosses the support on a long chord at most once.
+**Remark (why a weight is needed).** Lemma 2 gives $\Vert P\Vert^2=\sup v(r/R)^2/D(r,w)+O(\tau)$. For $R=c/\tau$ the supremum is $\sup_{s,w}v(s)^2/(1-\tfrac14 s\thinspace c\thinspace B''(w))$, which exceeds one because $v=1$ near zero and $B''$ takes both signs. A bound $1+O(\tau)$ for one slice in the plain $L^2$ norm is therefore false at this scale. This is the obstruction to an unweighted estimate. The weight $\Omega$ decreases along every long chord that meets the support of $B$. The picture behind it is that a state crosses the support on a long chord at most once. The proof uses the one-step inequality for $\Omega$ alone.
 
 ## Tools
 
@@ -138,7 +138,7 @@ Lemma 2 is the statement of [Asada and Fujiwara, Theorem 2.1](https://doi.org/10
 
 ## Long chords carry a sign of the momentum
 
-Fix $\chi_0\in C_c^\infty(\mathbb R)$ with $\chi_0=1$ on $[-8,8]$ and support in $[-16,16]$, and split $1=\chi_-+\chi_0+\chi_+$ with $\chi_+$ supported in $r\ge 8$ and $\chi_-$ in $r\le-8$. Decompose
+Fix $\chi_0\in C_c^\infty(\mathbb R)$ with $0\le\chi_0\le 1$, $\chi_0=1$ on $[-8,8]$ and support in $[-16,16]$, and split $1=\chi_-+\chi_0+\chi_+$ with $\chi_+$ supported in $r\ge 8$ and $\chi_-$ in $r\le-8$. Decompose
 
 $$
 P=P_0+P_s+P_++P_-,
