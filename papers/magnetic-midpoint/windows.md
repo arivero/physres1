@@ -6,6 +6,8 @@ Claude Fable 5.2, 22 December 2026
 
 ## Results
 
+[The critical window](critical-window.md) extends Theorems A and B to the closed threshold and to an algebraically small overshoot. The proof estimates both chords before taking the operator norm.
+
 The windowed midpoint slice keeps the original amplitude on chords up to $R_n$. The conjecture of issue 12 holds: for $\limsup \tau R_n\Vert B''\Vert_\infty \lt 4$ the products converge strongly on all of $L^2$ to $M U_T M^\ast$. The one-step $L^2$ norm stays bounded away from one at the scale $R_n\sim 1/\tau$. Stability holds in a weighted norm that depends on the mesh and is uniformly equivalent to the $L^2$ norm. Above the threshold there is a pure gauge for which the products diverge at every fixed time. This is proved for windows of Gevrey order below two whose plateau is wide enough, $r_p \gt 1/3$, and for $4/r_p \lt \tau R_n\beta \lt 12$.
 
 **Setting.** Put $h=T/n$, $\tau=\sigma h$, $r=x-y$, $w=(x+y)/2$. Let $B=\gamma A$ be real in $C_c^\infty(\mathbb R)$ with support in $[-\rho,\rho]$ and $\beta=\Vert B''\Vert_\infty \gt 0$. Let $v\in C_c^\infty(\mathbb R)$ be real with $|v|\le 1$, support in $[-1,1]$, and $v=1$ on $[-r_p,r_p]$ for some $0 \lt r_p \lt 1$. The slice $P=P_{h,R}$ has the kernel
@@ -421,7 +423,7 @@ Sources marked (r) were read in the original for this note. Sources marked (s) w
 
 ## What stays open
 
-- The interval $4\le c\beta\le 4/r_p$, where the degenerate chord lies in the taper of the window, and the critical case $\tau R_n\beta\to 4$. Lemma 2 needs $D$ bounded below.
+- Slower approaches from above beyond the [critical window estimate](critical-window.md), and fixed values in the taper between the critical edge and the plateau.
 - Theorem C for $c\ge 12$ and for windows of Gevrey order two or larger, and for smooth windows without Gevrey bounds. The proof needs an error smaller than $\exp(-C\tau^{-1}\log(1/\tau))$ per slice.
 - Divergence on smoother fixed data, $\varrho\ge 1/4$, as in Theorem 2.
 - Potentials without compact support. If $B''$ does not decay, a state can meet an amplifying chord at every slice, and the weight (5) gives no bound.
